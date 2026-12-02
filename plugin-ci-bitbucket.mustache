@@ -1,0 +1,48 @@
+definitions:
+  caches:
+    composer-home: ~/.composer/cache
+  scripts:
+    - &install >-
+      apt-get update -yqq && apt-get install -yqq git unzip
+      && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+      && composer install --prefer-dist --no-progress --no-interaction
+  steps:
+    - step: &phpunit
+        name: PHPUnit
+        caches:
+          - composer-home
+        script:
+          - *install
+          - composer test
+
+pipelines:
+  default:
+    - parallel:
+        - step:
+            <<: *phpunit
+            name: PHPUnit (PHP 8.1)
+            image: php:8.1-cli
+        - step:
+            <<: *phpunit
+            name: PHPUnit (PHP 8.2)
+            image: php:8.2-cli
+        - step:
+            <<: *phpunit
+            name: PHPUnit (PHP 8.3)
+            image: php:8.3-cli
+        - step:
+            name: PHPStan
+            image: php:8.2-cli
+            caches:
+              - composer-home
+            script:
+              - *install
+              - composer analyse
+        - step:
+            name: PHPCS
+            image: php:8.2-cli
+            caches:
+              - composer-home
+            script:
+              - *install
+              - composer lint

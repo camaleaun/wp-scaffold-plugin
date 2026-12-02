@@ -1,0 +1,29 @@
+stages:
+  - test
+
+default:
+  before_script:
+    - apt-get update -yqq && apt-get install -yqq git unzip
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --prefer-dist --no-progress --no-interaction
+
+phpunit:
+  stage: test
+  image: php:${PHP_VERSION}-cli
+  parallel:
+    matrix:
+      - PHP_VERSION: ['8.1', '8.2', '8.3']
+  script:
+    - composer test
+
+phpstan:
+  stage: test
+  image: php:8.2-cli
+  script:
+    - composer analyse
+
+phpcs:
+  stage: test
+  image: php:8.2-cli
+  script:
+    - composer lint

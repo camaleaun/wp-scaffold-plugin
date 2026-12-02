@@ -1,0 +1,59 @@
+version: 2.1
+
+executors:
+  php:
+    parameters:
+      version:
+        type: string
+        default: "8.2"
+    docker:
+      - image: cimg/php:<< parameters.version >>
+
+commands:
+  install-dependencies:
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies
+          command: composer install --prefer-dist --no-progress --no-interaction
+
+jobs:
+  phpunit:
+    parameters:
+      php:
+        type: string
+    executor:
+      name: php
+      version: << parameters.php >>
+    steps:
+      - install-dependencies
+      - run:
+          name: Run PHPUnit
+          command: composer test
+
+  phpstan:
+    executor: php
+    steps:
+      - install-dependencies
+      - run:
+          name: Run PHPStan
+          command: composer analyse
+
+  phpcs:
+    executor: php
+    steps:
+      - install-dependencies
+      - run:
+          name: Run PHPCS
+          command: composer lint
+
+workflows:
+  tests:
+    jobs:
+      - phpunit:
+          name: phpunit-php-<< matrix.php >>
+          matrix:
+            parameters:
+              php: ["8.1", "8.2", "8.3"]
+      - phpstan
+      - phpcs
