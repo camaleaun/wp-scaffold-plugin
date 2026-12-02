@@ -5,13 +5,14 @@ engine: ">=1.0.0"
 
 # ── Parameters ────────────────────────────────────────────────────────────────
 # Exposed as CLI flags: --plugin_name="My Plugin" etc.
-# `default: ~` means derived from slug at runtime (see `derive`).
+# `default: ~` means derived from slug at runtime (see `derive`):
+# my-plugin → "My Plugin" (namespace My\Plugin, constants MY_PLUGIN_*).
 
 parameters:
   plugin_name:
     description: "What to put in the 'Plugin Name:' header"
     default: ~
-    derive: "ucwords(slug, '-')"
+    derive: "ucwords(str_replace('-', ' ', slug))"
   plugin_description:
     description: "What to put in the 'Description:' header"
     default: "PLUGIN DESCRIPTION HERE"
@@ -103,12 +104,16 @@ files:
         template: plugin-phpunit.mustache
       - dest: phpstan.neon
         template: plugin-phpstan.mustache
+      - dest: phpstan-bootstrap.php
+        template: plugin-phpstan-bootstrap.mustache
       - dest: .phpcs.xml.dist
         template: plugin-phpcs.mustache
       - dest: tests/bootstrap.php
         template: plugin-bootstrap.mustache
       - dest: tests/stubs/functions.php
         template: plugin-stubs.mustache
+      - dest: tests/Unit/ConstantsTest.php
+        template: plugin-test-constants.mustache
 
   ci:
     select_by: { param: ci }

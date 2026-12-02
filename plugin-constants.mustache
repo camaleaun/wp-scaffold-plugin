@@ -2,11 +2,11 @@
 /**
  * Plugin-wide constants and path helpers.
  *
- * @package {{plugin_package}}
+ * @package {{{plugin_package}}}
  * @since   0.1.0
  */
 
-namespace {{plugin_namespace}};
+namespace {{{plugin_namespace}}};
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class Constants {
 	 * @return string
 	 */
 	public static function plugin_path(): string {
-		return {{plugin_const_prefix}}_PATH;
+		return {{{plugin_const_prefix}}}_PATH;
 	}
 
 	/**
@@ -34,7 +34,7 @@ class Constants {
 	 * @return string
 	 */
 	public static function plugin_url(): string {
-		return {{plugin_const_prefix}}_URL;
+		return {{{plugin_const_prefix}}}_URL;
 	}
 
 	/**
@@ -44,6 +44,6 @@ class Constants {
 	 * @return string
 	 */
 	public static function version(): string {
-		return {{plugin_const_prefix}}_VERSION;
+		return {{{plugin_const_prefix}}}_VERSION;
 	}
 }

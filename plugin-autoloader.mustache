@@ -2,11 +2,11 @@
 /**
  * PSR-4 autoloader bootstrap.
  *
- * @package {{plugin_package}}
+ * @package {{{plugin_package}}}
  * @since   0.1.0
  */
 
-namespace {{plugin_namespace}};
+namespace {{{plugin_namespace}}};
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,7 +39,7 @@ class Autoloader {
 		}
 
 		$result = require $autoloader;
-		return $result ?: false;
+		return $result ? $result : false;
 	}
 
 	/**
@@ -57,8 +57,8 @@ class Autoloader {
 			function () {
 				echo '<div class="notice notice-error"><p>' .
 					esc_html__(
-						'{{plugin_name}}: Composer autoloader not found. Run "composer install".',
-						'{{textdomain}}'
+						'{{{plugin_name_php}}}: Composer autoloader not found. Run "composer install".',
+						'{{{textdomain_php}}}'
 					) .
 					'</p></div>';
 			}

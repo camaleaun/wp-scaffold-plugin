@@ -1,19 +1,19 @@
 <?php
 /**
- * PHPUnit bootstrap for {{plugin_name}} unit tests.
+ * PHPUnit bootstrap for {{{plugin_name}}} unit tests.
  *
  * Loads the Composer autoloader and WordPress function stubs so unit tests
  * can run without a live WordPress installation.
  *
- * @package {{plugin_namespace_test}}
+ * @package {{{plugin_namespace_test}}}
  * @since   0.1.0
  */
 
 defined( 'ABSPATH' ) || define( 'ABSPATH', dirname( __DIR__ ) . '/' );
-defined( '{{plugin_const_prefix}}_VERSION' ) || define( '{{plugin_const_prefix}}_VERSION', '0.1.0' );
-defined( '{{plugin_const_prefix}}_PATH' ) || define( '{{plugin_const_prefix}}_PATH', dirname( __DIR__ ) . '/' );
-defined( '{{plugin_const_prefix}}_URL' ) || define( '{{plugin_const_prefix}}_URL', 'https://example.com/wp-content/plugins/{{slug}}/' );
-defined( '{{plugin_const_prefix}}_PLUGIN_FILE' ) || define( '{{plugin_const_prefix}}_PLUGIN_FILE', dirname( __DIR__ ) . '/{{slug}}.php' );
+defined( '{{{plugin_const_prefix}}}_VERSION' ) || define( '{{{plugin_const_prefix}}}_VERSION', '0.1.0' );
+defined( '{{{plugin_const_prefix}}}_PATH' ) || define( '{{{plugin_const_prefix}}}_PATH', dirname( __DIR__ ) . '/' );
+defined( '{{{plugin_const_prefix}}}_URL' ) || define( '{{{plugin_const_prefix}}}_URL', 'https://example.com/wp-content/plugins/{{{slug_php}}}/' );
+defined( '{{{plugin_const_prefix}}}_PLUGIN_FILE' ) || define( '{{{plugin_const_prefix}}}_PLUGIN_FILE', dirname( __DIR__ ) . '/{{{slug_php}}}.php' );
 
 $autoloader = dirname( __DIR__ ) . '/vendor/autoload.php';
 
