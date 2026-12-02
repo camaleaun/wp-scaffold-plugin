@@ -1,0 +1,12 @@
+<?php
+/**
+ * PHPStan bootstrap: constants defined at runtime by {{{slug}}}.php.
+ *
+ * @package {{{plugin_package}}}
+ */
+
+defined( 'ABSPATH' ) || define( 'ABSPATH', __DIR__ . '/' );
+defined( '{{{plugin_const_prefix}}}_VERSION' ) || define( '{{{plugin_const_prefix}}}_VERSION', '0.1.0' );
+defined( '{{{plugin_const_prefix}}}_PLUGIN_FILE' ) || define( '{{{plugin_const_prefix}}}_PLUGIN_FILE', __DIR__ . '/{{{slug_php}}}.php' );
+defined( '{{{plugin_const_prefix}}}_PATH' ) || define( '{{{plugin_const_prefix}}}_PATH', __DIR__ . '/' );
+defined( '{{{plugin_const_prefix}}}_URL' ) || define( '{{{plugin_const_prefix}}}_URL', 'https://example.com/wp-content/plugins/{{{slug_php}}}/' );

@@ -1,0 +1,38 @@
+<?php
+/**
+ * Unit tests for the Constants class.
+ *
+ * @package {{{plugin_namespace_test}}}
+ * @since   0.1.0
+ */
+
+namespace {{{plugin_namespace_test}}}\Unit;
+
+use {{{plugin_namespace}}}\Constants;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Constants test case.
+ *
+ * @since 0.1.0
+ */
+final class ConstantsTest extends TestCase {
+
+	/**
+	 * The version comes from the {{{plugin_const_prefix}}}_VERSION constant.
+	 *
+	 * @return void
+	 */
+	public function test_version(): void {
+		$this->assertSame( {{{plugin_const_prefix}}}_VERSION, Constants::version() );
+	}
+
+	/**
+	 * The plugin path ends with a slash.
+	 *
+	 * @return void
+	 */
+	public function test_plugin_path_has_trailing_slash(): void {
+		$this->assertStringEndsWith( '/', Constants::plugin_path() );
+	}
+}

@@ -2,10 +2,13 @@ parameters:
     level: 6
     paths:
         - src
-        - {{slug}}.php
+        - {{{slug}}}.php
     bootstrapFiles:
         - phpstan-bootstrap.php
     excludePaths:
         - vendor
         - node_modules
-    checkMissingIterableValueType: false
+    ignoreErrors:
+        -
+            identifier: missingType.iterableValue
+            reportUnmatched: false
